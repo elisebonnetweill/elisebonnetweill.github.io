@@ -1,144 +1,462 @@
-<!D≈OCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
-    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Elise BONNET-WEILL - PhD Student </title> 
-    
-   <style>
+
+    <title>Elise Bonnet-Weill — PhD Student</title>
+    <meta
+        name="description"
+        content="Academic website of Elise Bonnet-Weill, PhD student in Applied Mathematics at CERMICS."
+    >
+
+    <style>
+        @font-face {
+            font-family: "Source Serif 4";
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url("fonts/source-serif-4-normal.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Source Serif 4";
+            font-style: italic;
+            font-weight: 400;
+            font-display: swap;
+            src: url("fonts/source-serif-4-italic.woff2") format("woff2");
+        }
+
+        :root {
+            --background: #231e1b;
+            --text: #f3eae0;
+            --muted: #d0c3b7;
+            --border: #4a3f38;
+            --accent: #e6b08d;
+            --accent-hover: #f5d0b7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Georgia, serif;
-            background-color: #f4f4f4;
             margin: 0;
-            padding: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background-color: var(--background);
+            font-family: "Source Serif 4", "Source Serif Pro", Lora, Charter,
+                Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            line-height: 1.7;
         }
 
-       /* Header/Logo Title */
+        .page {
+            max-width: 828px;
+            margin: 0 auto;
+            padding: 0 24px 48px;
+        }
+
+        /* Header: photo, name and contact, small drawing */
+
         .header {
-              padding: 1em;
-              /* text-align: center;*/
-              background: #FF7F50;
-              color: white;
-              /*font-size: 2em;*/
+            padding-top: 64px;
         }
 
+        .intro {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
 
-        
+        .profile-photo {
+            flex: none;
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .intro-text {
+            flex: 1;
+        }
+
         h1 {
-            color: white;
-            font-size: 3em;
-            text-align: center;
-        }
-       
-
-        h2 {
-            color: #8B0000;
-            font-size: 2em;
-            margin-bottom: 10px;
+            margin: 0 0 6px;
+            font-size: 2.4rem;
+            font-weight: normal;
+            line-height: 1.2;
         }
 
-       h3 {
-            color: #8B0000;
-            font-size: 1.5em;
-            margin-bottom: 10px;
-           text-align: center;
+        .role {
+            margin: 0 0 14px;
+            color: var(--accent);
         }
 
-        p {
-            font-size: 1em;
-            color: #555;
-        }
-        p.intro {
-            text-align: center;
-              font-size: 1em;
-            color: white;
-            
-}
-        p1 {
-            font-size: 1em;
-            color: white;
-            text-align: center;
+        .contact {
+            margin: 2px 0;
+            font-size: 0.95rem;
         }
 
-        ul {
-            list-style-type: none;
+        /* A small discrete transport plan: circles mapped to squares */
+
+        .transport-plan {
+            flex: none;
+            width: 130px;
+            color: var(--accent);
+            opacity: 0.6;
         }
 
-        ul li {
-            font-size: 1.1em;
-            margin-bottom: 5px;
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 26px;
+            margin-top: 36px;
+            font-size: 0.95rem;
         }
 
-        a {
-            color: #CD5C5C;
+        .section-nav a {
+            text-decoration: none;
         }
 
-       a1 {
-            color: ##faebd7;
-        }
-
-        a:hover {
+        .section-nav a:hover,
+        .section-nav a:focus-visible {
             text-decoration: underline;
         }
 
-        img {
+        /* Main content */
+
+        section {
+            margin-top: 60px;
+            scroll-margin-top: 24px;
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            color: var(--accent);
+            font-size: 1.6rem;
+            font-weight: normal;
+            line-height: 1.3;
+        }
+
+        p {
+            margin: 14px 0;
+            color: var(--muted);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+        }
+
+        a:hover,
+        a:focus-visible {
+            color: var(--accent-hover);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .cv-link {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 20px;
+            color: var(--text);
+            border: 1px solid var(--accent);
+            border-radius: 22px;
+            text-decoration: none;
+        }
+
+        .cv-link:hover,
+        .cv-link:focus-visible {
+            color: var(--background);
+            background-color: var(--accent-hover);
+        }
+
+        /* Lists (papers, posters, teaching, outreach) */
+
+        .entries {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .entries li {
+            margin: 0 0 20px;
+            color: var(--muted);
+        }
+
+        .entries li:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-title {
+            color: var(--text);
+        }
+
+        .entry-meta {
             display: block;
-  margin-left: auto;
-  margin-right: auto;
-  /* border: 1px solid #ddd; */
-  border-radius: 4px; 
+            font-size: 0.95rem;
+        }
 
- width: 10em;
-}
+        .tag {
+            margin-left: 6px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
 
-       #col {
-  column-count: 2;
-}
+        .last-updated {
+            margin: 64px 0 0;
+            color: #a89a8e;
+            font-size: 0.9rem;
+        }
 
+        @media (max-width: 760px) {
+            .transport-plan {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                font-size: 17px;
+            }
+
+            .page {
+                padding-right: 20px;
+                padding-left: 20px;
+            }
+
+            .header {
+                padding-top: 36px;
+            }
+
+            .intro {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+            }
+
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+            }
+
+            h1 {
+                font-size: 2.1rem;
+            }
+
+            section {
+                margin-top: 48px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
     </style>
 </head>
+
 <body>
+    <div class="page">
+        <header class="header">
+            <div class="intro">
+                <img
+                    class="profile-photo"
+                    src="https://elisebonnetweill.github.io/profile.png"
+                    alt="Portrait of Elise Bonnet-Weill"
+                >
 
-    <!-- En tête -->
-     <div class="header">
-         
-  <h1>Elise BONNET-WEILL  </h1>
+                <div class="intro-text">
+                    <h1>Elise Bonnet-Weill</h1>
+                    <p class="role">PhD student in Applied Mathematics, CERMICS</p>
+                    <p class="contact">first.last [at] enpc.fr</p>
+                    <p class="contact">Office B309, Coriolis building, ENPC</p>
+                </div>
 
-  <p>
-    <img src="https://elisebonnetweill.github.io/profile.png" alt="Photo">
-  </p>
-  
-    <h3>Contact</h3>
-    
-    <p class = "intro"> <strong> Email :</strong> first.last [at] enpc.fr</p>
-             
-   <p class = "intro"> <strong> Office :</strong> ENPC, Coriolis B309 </p>
-  
+                <svg
+                    class="transport-plan"
+                    viewBox="0 0 130 130"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+                    <g stroke="currentColor" stroke-width="0.8">
+                        <line x1="22" y1="12" x2="106" y2="30" />
+                        <line x1="34" y1="38" x2="120" y2="54" />
+                        <line x1="10" y1="56" x2="98" y2="76" />
+                        <line x1="40" y1="74" x2="122" y2="98" />
+                        <line x1="20" y1="96" x2="104" y2="120" />
+                        <line x1="34" y1="38" x2="106" y2="30" stroke-dasharray="3 4" />
+                    </g>
+                    <g fill="currentColor">
+                        <circle cx="22" cy="12" r="3" />
+                        <circle cx="34" cy="38" r="3" />
+                        <circle cx="10" cy="56" r="3" />
+                        <circle cx="40" cy="74" r="3" />
+                        <circle cx="20" cy="96" r="3" />
+                        <rect x="103" y="27" width="6" height="6" />
+                        <rect x="117" y="51" width="6" height="6" />
+                        <rect x="95" y="73" width="6" height="6" />
+                        <rect x="119" y="95" width="6" height="6" />
+                        <rect x="101" y="117" width="6" height="6" />
+                    </g>
+                </svg>
+            </div>
 
-    </div> 
-    
+            <nav class="section-nav" aria-label="Sections">
+                <a href="#about-me">About</a>
+                <a href="#papers">Papers</a>
+                <a href="#talks">Talks &amp; posters</a>
+                <a href="#teaching">Teaching</a>
+                <a href="#seminar">Seminar</a>
+                <a href="#outreach">Outreach</a>
+            </nav>
+        </header>
 
+        <main>
+            <!-- About -->
+            <section aria-labelledby="about-me">
+                <h2 id="about-me">About me</h2>
 
-    
-    <h2>About Me</h2>
-    <p>
-      Since March 2025, I am a PhD student in Applied mathematics at <a href = "https://cermics-lab.enpc.fr/"> CERMICS </a>,
-        école nationale des ponts et chaussées, working under the supervision of
-       <a href = "https://team.inria.fr/matherials/team-members/virginie-ehrlacher-galland/"> Virginie Ehrlacher </a> 
-         and <a href="https://lucanenna.github.io"> Luca Nenna </a> . 
-     My current research focuses on model reduction applied to parametrized Optimal Transport. 
-    </p>
+                <p>
+                    Hello, and welcome! Since March 2025, I have been a PhD
+                    student in Applied Mathematics at
+                    <a href="https://cermics-lab.enpc.fr/">CERMICS</a>,
+                    École nationale des ponts et chaussées, working under the
+                    supervision of
+                    <a href="https://team.inria.fr/matherials/team-members/virginie-ehrlacher-galland/">Virginie Ehrlacher</a>
+                    and
+                    <a href="https://lucanenna.github.io">Luca Nenna</a>.
+                    My current research focuses on model reduction applied to
+                    parametrized Optimal Transport, as well as on the mathematical
+                    analysis of training dynamics of deep neural networks through
+                    the lens of gradient flows.
+                </p>
 
-    
-<p> If you'd like to view  my CV, you can do so below : </p>
-<a href="https://elisebonnetweill.github.io/CV_Elise_BonnetWeill.pdf" target="_blank">Download CV (French version)</a><br>
-    
-<hr />
-    <!-- <p1>GitHub: <a href="https://github.com/elisebonnetweill">Elise Bonnet-Weill </a></p1>  -->
-    <p>Last updated: Jan 24th, 2025 </p>
-   
-    
+                <a
+                    class="cv-link"
+                    href="https://elisebonnetweill.github.io/CV_Elise_BonnetWeill.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Download CV (French version)
+                </a>
+            </section>
+
+            <!-- Papers -->
+            <section aria-labelledby="papers">
+                <h2 id="papers">Papers</h2>
+
+                <ul class="entries">
+                    <li>
+                        <a
+                            class="entry-title"
+                            href="https://arxiv.org/abs/2604.09325"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >A reduced-order model for parametrized Optimal Transport problems</a>
+                        <span class="tag">preprint</span>
+                        <span class="entry-meta">
+                            with Virginie Ehrlacher and Luca Nenna, 2026 ·
+                            <a
+                                href="https://arxiv.org/abs/2604.09325"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >arXiv:2604.09325</a>
+                        </span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Talks and posters -->
+            <section aria-labelledby="talks">
+                <h2 id="talks">Talks &amp; posters</h2>
+
+                <ul class="entries">
+                    <li>
+                        <span class="entry-title">A reduced-order model for parametrized Optimal Transport problems</span>
+                        <span class="entry-meta">
+                            Poster, SMAI-MODE 2026 · <span class="entry-date">March 2026</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="entry-title">A reduced-order model for parametrized Optimal Transport problems</span>
+                        <span class="entry-meta">
+                            Poster, CJC-MA 2026 · <span class="entry-date">March 2026</span>
+                        </span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Teaching -->
+            <section aria-labelledby="teaching">
+                <h2 id="teaching">Teaching</h2>
+
+                <ul class="entries">
+                    <li>
+                        <span class="entry-title">Analysis</span>,
+                        first-year course, École nationale des ponts et chaussées
+                        <span class="entry-meta entry-date">2026–2027</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Seminar organization -->
+            <section aria-labelledby="seminar">
+                <h2 id="seminar">Seminar organization</h2>
+
+                <ul class="entries">
+                    <li>
+                        <span class="entry-title">CERMICS Young Researchers’ Seminar</span>,
+                        member of the organizing team
+                        <span class="entry-meta entry-date">Since September 2026</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Outreach -->
+            <section aria-labelledby="outreach">
+                <h2 id="outreach">Outreach</h2>
+
+                <ul class="entries">
+                    <li>
+                        <span class="entry-title">Fête de la Science</span>,
+                        stand presenting a mini discrete optimal transport
+                        problem: assigning pains au chocolat to the right cafés
+                        to minimize the total transport cost
+                        <span class="entry-meta entry-date">October 2026</span>
+                    </li>
+                    <li>
+                        <span class="entry-title">Journée des lycéennes</span>,
+                        CERMICS, presentation for high-school girls about being
+                        a woman doing mathematics
+                        <span class="entry-meta entry-date">October 2026</span>
+                    </li>
+                    <li>
+                        <span class="entry-title">Presentation with Elles bougent</span>,
+                        an association encouraging girls to pursue engineering and
+                        scientific careers
+                        <span class="entry-meta entry-date">November 2025</span>
+                    </li>
+                </ul>
+            </section>
+
+            <footer>
+                <p class="last-updated">Last updated: December 16th, 2026</p>
+            </footer>
+        </main>
+    </div>
 </body>
+
 </html>
